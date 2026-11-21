@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'custom_auth.apps.CustomAuthConfig',
     'my_app.apps.MyAppConfig',
 ]
 
@@ -136,3 +137,10 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+# Custom auth
+
+AUTH_USER_MODEL = 'custom_auth.User'
+
+LOGIN_URL = 'admin/login'
