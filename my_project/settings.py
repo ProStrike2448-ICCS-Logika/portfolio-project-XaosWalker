@@ -145,6 +145,6 @@ AUTH_USER_MODEL = 'custom_auth.User'
 
 LOGIN_URL = 'login'
 
-LOGIN_REDIRECT_URL = 'restaurant:index'
+LOGIN_REDIRECT_URL = 'rest:index'
 
 LOGOUT_REDIRECT_URL = 'login'

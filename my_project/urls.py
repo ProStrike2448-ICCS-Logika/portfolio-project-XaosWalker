@@ -22,7 +22,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('custom_auth.urls')),
-    path('myapp/', include('my_app.urls')),
+    path('rest/', include('my_app.urls', namespace='rest')),
 ]
 
 if settings.DEBUG:

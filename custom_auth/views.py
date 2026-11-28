@@ -22,4 +22,4 @@ class RegisterView(CreateView):
     def form_valid(self, form:BaseModelForm):
         user = form.save()
         login(self.request, user)
-        return redirect(reverse_lazy('home'))
+        return redirect(reverse_lazy('rest:index'))
