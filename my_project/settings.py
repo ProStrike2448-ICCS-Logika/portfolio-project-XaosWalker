@@ -143,4 +143,8 @@ MAILERS = {
 
 AUTH_USER_MODEL = 'custom_auth.User'
 
-LOGIN_URL = 'admin/login'
+LOGIN_URL = 'login'
+
+LOGIN_REDIRECT_URL = 'restaurant:index'
+
+LOGOUT_REDIRECT_URL = 'login'
