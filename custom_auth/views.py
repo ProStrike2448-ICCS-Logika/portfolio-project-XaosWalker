@@ -1,4 +1,5 @@
 from django.contrib.auth import views, login
+from django.contrib import messages
 from django.views.generic import CreateView
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
@@ -10,9 +11,18 @@ class LoginView(views.LoginView):
     template_name = 'auth/login.html'
     redirect_authenticated_user = True
 
+    def form_valid(self, form):
+        messages.success(self.request, 'Ви успішно увійшли в систему.')
+        return super().form_valid(form)
+
 
 class LogoutView(views.LogoutView):
     next_page = 'login'
+
+    def post(self, request, *args, **kwargs):
+        response = super().post(request, *args, **kwargs)
+        messages.success(request, 'Ви успішно вийшли з системи.')
+        return response
 
 
 class RegisterView(CreateView):
