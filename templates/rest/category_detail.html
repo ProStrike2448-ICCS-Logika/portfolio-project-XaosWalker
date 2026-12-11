@@ -1,0 +1,27 @@
+{% extends "../base.html" %}
+{% block content %}
+    <h1>{{ category.name }}</h1>
+    <p>{{ category.description }}</p>
+
+    <h2>Страви в категорії</h2>
+    <ul>
+        {% for dish in category.dishes.all %}
+            <li>
+                <a href="{% url 'rest:dish_detail' pk=dish.pk %}">
+                    {{ dish.name }}
+                </a>
+            </li>
+        {% empty %}
+            <li>Немає страв у цій категорії.</li>
+        {% endfor %}
+    </ul>
+
+    {% if user.is_staff %}
+        <a href="{% url 'rest:dish_create' %}">Додати страву</a>
+  
+        <a href="{% url 'rest:category_update' slug=category.slug %}">Редагувати категорію</a>
+
+        <a href="{% url 'rest:category_delete' slug=category.slug %}">Видалити категорію</a>
+    {% endif %}
+
+{% endblock %}

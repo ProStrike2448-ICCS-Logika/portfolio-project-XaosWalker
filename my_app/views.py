@@ -1,8 +1,11 @@
 from django.views import generic
+from django.urls import reverse_lazy
 
 from .forms import DishCreationForm, CategoryCreationForm
 from . import models
+from custom_auth.mixins import AdminRequiredMixin
 
+'''Category Views'''
 
 class CategoryListView(generic.ListView):
     model = models.Category
@@ -16,15 +19,23 @@ class CategoryDetailView(generic.DetailView):
     context_object_name = 'category'
 
 
-class CategoryCreateView(generic.CreateView):
+class CategoryCreateView(AdminRequiredMixin, generic.CreateView):
     form_class = CategoryCreationForm
-    template_name = 'rest/category_form.html'
+    template_name = 'rest/category_create.html'
 
 
-class DishListView(generic.ListView):
-    model = models.Dish
-    template_name = 'rest/dish_list.html'
-    context_object_name = 'dishes'
+class CategoryUpdateView(AdminRequiredMixin, generic.UpdateView):
+    model = models.Category
+    form_class = CategoryCreationForm
+    template_name = 'rest/category_update.html'
+
+
+class CategoryDeleteView(AdminRequiredMixin, generic.DeleteView):
+    model = models.Category
+    template_name = 'rest/category_delete.html'
+    success_url = reverse_lazy('rest:index')
+
+'''Dish Views'''
 
 
 class DishDetailView(generic.DetailView):
@@ -33,6 +44,18 @@ class DishDetailView(generic.DetailView):
     context_object_name = 'dish'
 
 
-class DishCreateView(generic.CreateView):
+class DishCreateView(AdminRequiredMixin, generic.CreateView):
     form_class = DishCreationForm
-    template_name = 'rest/dish_form.html'
+    template_name = 'rest/dish_create.html'
+
+
+class DishUpdateView(AdminRequiredMixin, generic.UpdateView):
+    model = models.Dish
+    form_class = DishCreationForm
+    template_name = 'rest/dish_update.html'
+
+
+class DishDeleteView(AdminRequiredMixin, generic.DeleteView):
+    model = models.Dish
+    template_name = 'rest/dish_delete.html'
+    success_url = reverse_lazy('rest:index')

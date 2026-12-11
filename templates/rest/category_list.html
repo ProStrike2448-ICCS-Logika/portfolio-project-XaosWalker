@@ -4,8 +4,15 @@
     <ul>
         {% for category in categories %}
             <li>
-                <a href="#">{{ category.name }}</a>
+                <a href="{% url 'rest:category_detail' slug=category.slug %}">
+                    {{ category.name }}
+                </a>
             </li>
         {% endfor %}
     </ul>
+
+{% if user.is_staff %}
+    <a href="{% url 'rest:category_create' %}">Створити категорію</a>
+{% endif %}
+
 {% endblock %}
