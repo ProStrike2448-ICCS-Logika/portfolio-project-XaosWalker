@@ -7,6 +7,7 @@ from django.urls import reverse_lazy
 from django.forms import BaseModelForm
 
 from .forms import CustomUserCreationForm, ProfileUpdateForm
+from .mixins import AdminRequiredMixin
 
 class LoginView(views.LoginView):
     template_name = 'auth/login.html'
