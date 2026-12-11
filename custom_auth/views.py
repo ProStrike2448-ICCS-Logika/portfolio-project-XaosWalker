@@ -1,6 +1,7 @@
 from django.contrib.auth import views, login
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib import messages
-from django.views.generic import CreateView
+from django.views.generic import CreateView, TemplateView
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.forms import BaseModelForm
@@ -33,3 +34,8 @@ class RegisterView(CreateView):
         user = form.save()
         login(self.request, user)
         return redirect(reverse_lazy('rest:index'))
+
+
+class ProfileView(LoginRequiredMixin, TemplateView):
+    template_name = 'auth/profile.html'
+    login_url = 'login'
