@@ -1,5 +1,6 @@
 from django.views import generic
 from django.urls import reverse_lazy
+from django.shortcuts import get_object_or_404, redirect
 
 from .forms import DishCreationForm, CategoryCreationForm
 from . import models
@@ -47,15 +48,27 @@ class DishDetailView(generic.DetailView):
 class DishCreateView(AdminRequiredMixin, generic.CreateView):
     form_class = DishCreationForm
     template_name = 'rest/dish_create.html'
+    success_url = reverse_lazy('rest:index')
 
 
 class DishUpdateView(AdminRequiredMixin, generic.UpdateView):
     model = models.Dish
     form_class = DishCreationForm
     template_name = 'rest/dish_update.html'
+    success_url = reverse_lazy('rest:index')
 
 
 class DishDeleteView(AdminRequiredMixin, generic.DeleteView):
     model = models.Dish
     template_name = 'rest/dish_delete.html'
     success_url = reverse_lazy('rest:index')
+
+
+class DishAvailabilityToggleView(AdminRequiredMixin, generic.View):
+    def post(self, request, *args, **kwargs):
+        dish = get_object_or_404(models.Dish, pk=kwargs['pk'])
+
+        dish.is_active = not dish.is_active
+        dish.save(update_fields=['is_active'])
+
+        return redirect('rest:dish_detail', pk=dish.pk)

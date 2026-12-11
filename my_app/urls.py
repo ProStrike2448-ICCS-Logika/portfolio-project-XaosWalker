@@ -18,4 +18,5 @@ urlpatterns = [
     path('dishes/<int:pk>/', views.DishDetailView.as_view(), name='dish_detail'),
     path('dishes/<int:pk>/update/', views.DishUpdateView.as_view(), name='dish_update'),
     path('dishes/<int:pk>/delete/', views.DishDeleteView.as_view(), name='dish_delete'),
+    path('dishes/<int:pk>/toggle-availability/', views.DishAvailabilityToggleView.as_view(), name='dish_toggle_availability'),
 ]
