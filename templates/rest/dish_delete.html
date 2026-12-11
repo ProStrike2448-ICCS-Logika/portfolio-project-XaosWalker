@@ -1,0 +1,13 @@
+{% extends "../base.html" %}
+
+{% block content %}
+    <h1>Видалення страви</h1>
+
+    <p>Ви впевнені, що хочете видалити страву "{{ dish.name }}"?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Так, видалити</button>
+        <a href="{% url 'rest:dish_detail' pk=dish.pk %}">Скасувати</a>
+    </form>
+{% endblock %}

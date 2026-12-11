@@ -1,0 +1,40 @@
+{% extends "../base.html" %}
+
+{% block content %}
+    <h1>{{ dish.name }}</h1>
+
+    {% if dish.image %}
+        <img src="{{ dish.image.url }}" alt="{{ dish.name }}">
+    {% endif %}
+
+    <p>{{ dish.description }}</p>
+    <p>Склад: {{ dish.ingredients }}</p>
+    <p>Ціна: {{ dish.price }} грн</p>
+    <p>Категорія: {{ dish.category.name }}</p>
+
+        {% if user.is_staff %}
+        <p>
+            Доступність:
+            {% if dish.is_active %}
+                Доступна
+            {% else %}
+                Недоступна
+            {% endif %}
+        </p>
+
+        <form method="post" action="{% url 'rest:dish_toggle_availability' pk=dish.pk %}">
+            {% csrf_token %}
+
+            <button type="submit">
+                {% if dish.is_active %}
+                    Зробити недоступною
+                {% else %}
+                    Зробити доступною
+                {% endif %}
+            </button>
+        </form>
+
+        <a href="{% url 'rest:dish_update' pk=dish.pk %}">Редагувати</a>
+        <a href="{% url 'rest:dish_delete' pk=dish.pk %}">Видалити</a>
+    {% endif %}
+{% endblock %}
