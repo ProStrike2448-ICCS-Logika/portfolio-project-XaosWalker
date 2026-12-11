@@ -1,0 +1,15 @@
+{% extends "../base.html" %}
+{% block content %}
+    <h1>Профіль користувача</h1>
+    <p>Ласкаво просимо, {{ user.username }}!</p>
+    <p>Email: {{ user.email }}</p>
+    <p>Ім'я: {{ user.first_name }}</p>
+    <p>Прізвище: {{ user.last_name }}</p>
+    <p>Телефон: {{ user.phone_number }}</p>
+    <p>Дата приєднання: {{ user.date_joined }}</p>
+    <a href="{% url 'profile_update' %}" class="btn btn-primary">Редагувати профіль</a>
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Вийти</button>
+    </form>
+{% endblock content %}

@@ -1,5 +1,6 @@
 from django.db import models
 from custom_auth.models import User
+from django.urls import reverse
 
 
 class Category(models.Model):
@@ -10,6 +11,10 @@ class Category(models.Model):
 
     def __str__(self):
         return self.name
+
+    def get_absolute_url(self):
+        return reverse('rest:category_detail', kwargs={'slug': self.slug})
+
 
 
 class Dish(models.Model):
