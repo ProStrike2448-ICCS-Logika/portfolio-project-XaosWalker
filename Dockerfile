@@ -1,4 +1,4 @@
-FROM python:3.15.3-slim-trixie
+FROM python:3.14.11-slim-trixie
 
 ENV PTHONUNBUFFERED 1
 ENV PYTHONDONTWRITEBYTECODE 1
@@ -19,4 +19,4 @@ RUN python manage.py collectstatic --noinput
 
 EXPOSE 8000
 
-ENTRYPOINT ["gunicorn", "my_project.wsgi", "-b", "0.0.0:8000"]
+ENTRYPOINT ["uvicorn", "my_project.wsgi:app", "--host", "0.0.0.0", "--port", "8000"]
