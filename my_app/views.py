@@ -6,6 +6,10 @@ from .forms import DishCreationForm, CategoryCreationForm
 from . import models
 from custom_auth.mixins import AdminRequiredMixin
 
+
+class IndexView(generic.RedirectView):
+    pattern_name = 'rest:index'
+
 '''Category Views'''
 
 class CategoryListView(generic.ListView):
